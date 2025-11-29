@@ -1,0 +1,26 @@
+# Apache yapılandırması
+RewriteEngine On
+
+# PHP hata raporlaması (production'da kapatılmalı)
+php_flag display_errors On
+php_value error_reporting E_ALL
+
+# UTF-8 encoding
+AddDefaultCharset UTF-8
+
+# Güvenlik başlıkları
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Dizin listelemesini kapat
+Options -Indexes
+
+# Hassas dosyaları koru
+<FilesMatch "\.(sql|log|ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+

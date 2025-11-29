@@ -1,0 +1,15 @@
+{
+    "name": "on-muhasebe/otomasyon",
+    "description": "Ön Muhasebe Otomasyonu",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "mpdf/mpdf": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
+
